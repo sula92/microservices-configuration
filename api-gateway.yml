@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    config:
+      allowOverride: true
+      overrideNone: true
+    discovery:
+      enabled: true
+
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: department-service
+              uri: lb://department-service
+              predicates:
+                - Path=/departments/**
+            - id: employee-service
+              uri: lb://employee-service
+              predicates:
+                - Path=/employees/**
